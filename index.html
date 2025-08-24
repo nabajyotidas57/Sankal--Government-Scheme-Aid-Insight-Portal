@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Government Scheme Aid Insight Portal</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#forecast">Forecast</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#footer">Team</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h1 style="text-align: center; font-size: 1.8rem;">Sankalp: Government Scheme Aid Insight Portal</h1>
+    <img src="{{ url_for('static', filename='img/sankalp1.png') }}" alt="logo" class="logo-photo">
+    <p class="about-section">Sankalp Insight Portal is a data-driven web application designed to streamline the evaluation of government scheme requests using intelligent machine learning models. Built with a focus on accuracy and transparency, the platform allows users to upload request data, visualize trends, and predict approval status, sanctioned amounts, and estimated beneficiaries in real-time. The system utilizes a classification model to assess the likelihood of approval and regression models for financial and impact estimations, providing decision-makers and analysts with actionable insights. With an interactive dashboard, clean visualizations, and a user-friendly interface, the portal bridges the gap between complex data and meaningful understanding. Developed by a dedicated team of students, this project showcases the integration of AI and data science into public welfare, helping ensure more informed and equitable scheme distribution. The portal reflects our vision of combining technology and social impact for the greater good.</p>
+  </section>
+
+  <!-- Data Section -->
+  <!-- Data Section -->
+<section id="data">
+  <h2 style="text-align: center; font-size: 1.8rem;">Dataset Viewer</h2>
+  <div style="overflow-x: auto; max-height: 400px; overflow-y: auto;">
+    {{ data_html | safe }}
+  </div>
+  
+</section>
+
+  
+  
+  
+
+  <!-- Dashboard Section -->
+  <section id="dashboard">
+    <h2 style="text-align: center; font-size: 1.8rem;">Dashboard Charts</h2>
+    <div style="display: flex; overflow-x: auto;">
+      <img src="{{ url_for('static', filename='img/chart1.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart2.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart3.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart4.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart5.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart6.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart7.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart8.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart9.jpg') }}" >
+      <img src="{{ url_for('static', filename='img/chart10.jpg') }}">
+
+      
+    </div>
+  </section>
+
+  <!-- Forecast Section -->
+  <section id="forecast">
+    <h2 style="text-align: center; font-size: 1.8rem;">Forecast Section</h2>
+    
+    <!-- Form for user input -->
+     <!-- Flex container -->
+<div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 20px;">
+
+  <!-- Form on the left -->
+  <form method="POST" action="/" style="width: 45%;">
+    <div style="margin-left: 20px;">
+      <label>Requested Amount:</label><br>
+      <input type="number" name="requested_amount" step="any" required><br><br>
+
+      <label>Officer Review Score:</label><br>
+      <input type="number" name="officer_score" step="any" required><br><br>
+
+      <label>Processing Time (Days):</label><br>
+      <input type="number" name="processing_days" step="any" required><br><br>
+
+      <input type="submit" value="Predict">
+    </div>
+  </form>
+
+  <!-- Output on the right -->
+  <div style="width: 45%; padding: 20px; border-left: 2px solid #ccc;">
+    {% if prediction is not none %}
+      <h2>Predicted Granted Amount: ₹{{ prediction }}</h2>
+    {% else %}
+      <p>No prediction made yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div style="margin-left: 40px;">
+      <h2 style="text-align: center; font-size: 1.8rem;">About Project</h2>
+      <p style="font-size: 1.2rem;">This system uses Machine Learning models like Keras-based classifiers and regressors trained on dummy scheme data.</p>
+      <h3 >Tech Stack Used:</h3>
+      <ul class="about-stack">
+        <li>Frontend: HTML, CSS, JS</li>
+        <li>Backend: Flask (for model serving)</li>
+        <li>ML: Keras, scikit-learn</li>
+        <li>Data: CSV files, Pandas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-content">
+      <h3>Developed By</h3>
+      <div class="dev-info-group">
+        <div class="dev-info">
+          <img src="{{ url_for('static', filename='img/Subrata.jpg') }}" alt="Subrata Goswami" class="dev-photo">
+          <p><strong>Subrata Goswami</strong></p>
+        </div>
+        <div class="dev-info">
+          <img src="{{ url_for('static', filename='img/Prasurjya.jpg') }}" alt="Prasurjya Goswami" class="dev-photo">
+          <p><strong>Prasurjya Goswami</strong></p>
+        </div>
+        <div class="dev-info">
+          <img src="{{ url_for('static', filename='img/Nabajyoti.jpg') }}" alt="Nabajyoti Das" class="dev-photo">
+          <p><strong>Nabajyoti Das</strong></p>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2025 Sankalp Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>
